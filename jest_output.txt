@@ -1,0 +1,67 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in C:/Users/ashik/Documents/shravan/learning/gateway-pulse/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    [36m[gateway-pulse] [INFO] Starting gateway-pulse scheduler with interval limit set to 60s[0m
+
+      at Logger.log (src/utils/logger.ts:26:15)
+
+  console.log
+    [36m[gateway-pulse] [INFO] Gateway-pulse scheduler effectively stopped.[0m
+
+      at Logger.log (src/utils/logger.ts:26:15)
+
+  console.log
+    [36m[gateway-pulse] [INFO] Starting gateway-pulse scheduler with interval limit set to 60s[0m
+
+      at Logger.log (src/utils/logger.ts:26:15)
+
+  console.log
+    [36m[gateway-pulse] [INFO] Gateway-pulse scheduler effectively stopped.[0m
+
+      at Logger.log (src/utils/logger.ts:26:15)
+
+FAIL tests/core/scheduler.test.ts
+  Scheduler
+    √ start() calls runOnce() immediately and sets interval (36 ms)
+    √ stop() prevents further checks (3 ms)
+    √ down event fires after failureThreshold failures (1 ms)
+    × up event fires after recoveryThreshold successes (1 ms)
+
+  ● Scheduler › up event fires after recoveryThreshold successes
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      122 |     // 2nd recovery check (Threshold is 2)
+      123 |     await scheduler.runOnce();
+    > 124 |     expect(upHandler).toHaveBeenCalledTimes(1);
+          |                       ^
+      125 |     expect(upHandler.mock.calls[0][0].gateway).toBe('mock_gw');
+      126 |     expect(upHandler.mock.calls[0][0].alertType).toBe('recovered');
+      127 |   });
+
+      at Object.<anonymous> (tests/core/scheduler.test.ts:124:23)
+
+-------------------|---------|----------|---------|---------|-------------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s             
+-------------------|---------|----------|---------|---------|-------------------------------
+All files          |   44.34 |     23.3 |   59.45 |   45.53 |                               
+ checkers          |    6.77 |        0 |      20 |    5.26 |                               
+  base.checker.ts  |    6.77 |        0 |      20 |    5.26 | 10-120                        
+ core              |   69.82 |    56.86 |   73.91 |   73.63 |                               
+  event-emitter.ts |     100 |      100 |     100 |     100 |                               
+  retry-guard.ts   |   84.37 |    78.94 |    87.5 |      90 | 73-75                         
+  scheduler.ts     |   77.08 |    56.25 |   77.77 |   77.08 | 24-25,32,38,87,93-103,111-112 
+  state-manager.ts |   44.11 |    31.25 |      50 |      50 | 35,42-65                      
+ utils             |   28.26 |     7.69 |   44.44 |   28.26 |                               
+  http.ts          |    9.37 |        0 |       0 |    9.37 | 16-46,55-73                   
+  logger.ts        |   71.42 |       40 |   66.66 |   71.42 | 24,35-39,44                   
+-------------------|---------|----------|---------|---------|-------------------------------
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        0.771 s, estimated 1 s
+Ran all test suites matching tests/core/scheduler.test.ts.
